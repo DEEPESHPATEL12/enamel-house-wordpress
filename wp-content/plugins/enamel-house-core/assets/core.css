@@ -1,0 +1,48 @@
+.ehc-button, .elementor-widget .ehc-button { display: inline-block; padding: .7rem 1.4rem; font: 600 1.125rem/1.3 Mukta, sans-serif; color: #10264f; background: #f4b92f; border: 0; border-radius: .5rem; text-decoration: none; cursor: pointer; }
+.ehc-button:hover { background: #ffca4d; }
+
+/* Page sections: used by the fallback markup and set as CSS classes on Elementor containers. */
+.eh-section { padding: clamp(2.75rem, 6vw, 5.5rem) max(var(--gutter, 1.25rem), calc((100% - 72rem) / 2)); }
+.eh-section--cobalt { background: #17418f; color: #fff; }
+.eh-section--porcelain { background: #eef5f7; }
+.eh-section--split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: start; }
+.eh-section--split > *, .eh-section > .elementor-element { min-width: 0; }
+.eh-section--cobalt .eh-text a:not(.ehc-button, .ehc-symptoms a) { color: inherit; }
+.eh-section ol { padding: 0; margin: 0; list-style: none; counter-reset: step; }
+.eh-section ol > li { counter-increment: step; position: relative; padding: 0 0 1.5rem 3.5rem; max-width: 60ch; }
+.eh-section ol > li::before { content: counter(step); position: absolute; left: 0; top: -.15rem; font: 700 2.2rem/1 "Baloo 2", sans-serif; color: #17418f; }
+
+.ehc-symptoms { background: #fff; color: #10264f; border-radius: 1rem; padding: clamp(1.25rem, 3vw, 2rem); }
+.ehc-symptoms__heading { font-size: 1.7rem; margin-bottom: .5rem; }
+.ehc-symptoms details { border-top: 2px solid #eef5f7; }
+.ehc-symptoms summary { list-style: none; display: flex; justify-content: space-between; padding: .8rem 0; font-weight: 600; font-size: 1.2rem; cursor: pointer; }
+.ehc-symptoms summary::-webkit-details-marker { display: none; }
+.ehc-symptoms summary::after { content: "+"; font: 700 1.6rem/1 "Baloo 2", sans-serif; color: #17418f; }
+.ehc-symptoms [open] summary::after { content: "\2212"; }
+.ehc-symptoms summary:hover { color: #17418f; }
+.ehc-symptoms__advice { padding-bottom: 1.25rem; }
+
+.ehc-treatments { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 2.25rem clamp(2rem, 6vw, 6rem); }
+.ehc-treatments h3 { margin-bottom: .25em; font-size: 1.6rem; }
+.ehc-treatments p { margin-bottom: .25em; }
+.ehc-treatments__time { font-weight: 600; }
+
+.ehc-form form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.25rem; max-width: 44rem; }
+.ehc-field--message, .ehc-form__note, .ehc-form form > button { grid-column: 1 / -1; }
+.ehc-form form > button { justify-self: start; }
+.ehc-field label { display: block; font-weight: 600; margin-bottom: .25rem; }
+.ehc-field label span { font-weight: 400; }
+.ehc-field input, .ehc-field select, .ehc-field textarea { width: 100%; min-height: 3rem; padding: .6rem .8rem; font: inherit; color: inherit; background: #fff; border: 2px solid #6e83a8; border-radius: .5rem; }
+.ehc-field [aria-invalid] { border-color: #a8201a; }
+.ehc-error { color: #a8201a; font-weight: 600; margin: .3rem 0 0; }
+.ehc-error--form { margin-bottom: 1rem; }
+.ehc-form__note { margin: 0; }
+.ehc-sent { font-size: 1.3rem; padding: 1.5rem; background: #d9f0ef; border-radius: .5rem; }
+.ehc-trap { position: absolute; left: -9999px; }
+
+/* Elementor containers. Spacing goes through Elementor's own variables, so the editor's padding control still wins. */
+.e-con.eh-section { --padding-top: clamp(2.75rem, 6vw, 5.5rem); --padding-bottom: clamp(2.75rem, 6vw, 5.5rem); --padding-left: max(var(--gutter, 1.25rem), calc((100% - 72rem) / 2)); --padding-right: max(var(--gutter, 1.25rem), calc((100% - 72rem) / 2)); }
+.e-con.eh-frieze { --padding-top: 0px; --padding-bottom: 0px; --padding-left: 0px; --padding-right: 0px; }
+.elementor .e-con.eh-section--split { display: grid; gap: 2rem clamp(2rem, 6vw, 6rem); }
+.elementor .eh-section .elementor-heading-title { line-height: 1.12; }
+.elementor .eh-text a:not(.ehc-button) { text-decoration: underline; }

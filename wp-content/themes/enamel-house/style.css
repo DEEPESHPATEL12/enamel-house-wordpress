@@ -1,0 +1,71 @@
+/*
+Theme Name: Enamel House
+Description: Custom theme for a demo dental clinic, drawn from the glazed tilework of Gwalior Fort. Works with Elementor.
+Version: 1.0.0
+Author: Deepesh Patel
+Requires at least: 6.5
+Requires PHP: 8.0
+License: GPL-2.0-or-later
+Text Domain: enamel-house
+*/
+@font-face { font-family: "Baloo 2"; font-weight: 600; font-display: swap; src: url(assets/fonts/baloo-2-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Baloo 2"; font-weight: 700; font-display: swap; src: url(assets/fonts/baloo-2-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: Mukta; font-weight: 400; font-display: swap; src: url(assets/fonts/mukta-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: Mukta; font-weight: 600; font-display: swap; src: url(assets/fonts/mukta-latin-600-normal.woff2) format("woff2"); }
+
+:root {
+	--cobalt: #17418f;
+	--night: #10264f;
+	--turquoise: #2ba3a5;
+	--duck: #f4b92f;
+	--porcelain: #eef5f7;
+	--white: #fff;
+	--error: #a8201a;
+	--gutter: clamp(1.25rem, 5vw, 4rem);
+	--wide: 72rem;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 2rem; }
+body { margin: 0; color: var(--night); background: var(--white); font: 400 1.125rem/1.6 Mukta, sans-serif; }
+h1, h2, h3 { font-family: "Baloo 2", sans-serif; line-height: 1.12; margin: 0 0 .4em; text-wrap: balance; }
+h1 { margin-bottom: .3em; font-size: clamp(2.6rem, 6.2vw, 4.75rem); font-weight: 700; letter-spacing: -.02em; }
+h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); font-weight: 700; letter-spacing: -.01em; }
+h3 { font-size: 1.4rem; font-weight: 600; }
+p { margin: 0 0 1em; max-width: 65ch; }
+a { color: var(--cobalt); text-underline-offset: .18em; }
+img { max-width: 100%; height: auto; }
+:focus-visible { outline: 3px solid var(--duck); outline-offset: 3px; box-shadow: 0 0 0 3px var(--night); }
+.wrap { max-width: calc(var(--wide) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 10; background: var(--white); padding: .5rem 1rem; }
+
+.demo-note { background: var(--duck); padding: .45rem var(--gutter); font-size: 1rem; text-align: center; }
+.demo-note p { margin: 0; max-width: none; }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 2rem; padding-block: 1rem; }
+.brand { font: 700 1.6rem/1 "Baloo 2", sans-serif; text-decoration: none; }
+.site-nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.6rem; list-style: none; margin: 0; padding: 0; }
+.site-nav a { display: block; padding: .5rem 0; color: var(--night); text-decoration: none; }
+.site-nav a:hover, .site-nav [aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--turquoise); }
+.menu-toggle { display: none; }
+@media (max-width: 52rem) {
+	.js .menu-toggle { display: block; font: 600 1.05rem Mukta, sans-serif; padding: .5rem 1rem; color: var(--cobalt); background: none; border: 2px solid; border-radius: .5rem; }
+	.js .site-nav { display: none; flex-basis: 100%; }
+	.js .site-nav.is-open { display: block; }
+	.js .site-nav ul { display: block; }
+}
+
+.frieze { height: clamp(56px, 9vw, 104px); background: url(assets/frieze.svg) repeat-x center / auto 100%; }
+.page-head { background: var(--cobalt); color: var(--white); padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.page-head h1 { margin: 0; }
+.page-body { padding-block: clamp(2.5rem, 6vw, 5rem); }
+.post-list { list-style: none; margin: 0; padding: 0; }
+.post-list li { padding-block: 0 2.5rem; }
+.post-list h2 { margin-bottom: .25em; }
+.meta { font-size: 1rem; }
+
+.site-footer { background: var(--night); color: var(--white); padding-block: 3rem; }
+.site-footer .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 2rem; }
+.site-footer a { color: inherit; }
+.site-footer h2 { font-size: 1.3rem; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+h2.spaced { margin-top: 1em; }
